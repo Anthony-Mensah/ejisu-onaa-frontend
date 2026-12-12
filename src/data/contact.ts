@@ -101,18 +101,80 @@ export function toEnquiryPayload(values: EnquiryFormValues): EnquiryPayload {
 }
 
 /**
- * Prototype submission handler.
- * Validates-ready payloads only. Does not send, store or transmit personal data.
- * Replace this function body with a real API call when a backend is available.
+ * Formspree form endpoint. The form ID is public by design (it is visible in
+ * any HTML form that posts to Formspree) — it is not a secret credential.
+ * Override per environment with `VITE_FORMSPREE_ENDPOINT`.
  */
-export async function submitEnquiryPrototype(
-  payload: EnquiryPayload,
-): Promise<{ ok: true; mode: 'prototype'; payload: EnquiryPayload }> {
-  await new Promise((resolve) => {
-    window.setTimeout(resolve, 650)
-  })
+export const formspreeEndpoint =
+  import.meta.env.VITE_FORMSPREE_ENDPOINT ?? 'https://formspree.io/f/xnpvjkqo'
 
-  return { ok: true, mode: 'prototype', payload }
+export class EnquirySubmitError extends Error {
+  readonly kind: 'network' | 'server'
+
+  constructor(kind: 'network' | 'server', message: string) {
+    super(message)
+    this.name = 'EnquirySubmitError'
+    this.kind = kind
+  }
+}
+
+type FormspreeErrorResponse = {
+  errors?: { message?: string }[]
+  error?: string
+}
+
+/**
+ * Sends an enquiry to Formspree. `honeypot` is the hidden `_gotcha` field;
+ * Formspree silently discards submissions where it is filled in.
+ */
+export async function submitEnquiry(
+  payload: EnquiryPayload,
+  honeypot = '',
+): Promise<void> {
+  const body = {
+    name: payload.fullName,
+    email: payload.email,
+    subject: payload.interest,
+    _subject: `Website enquiry: ${payload.interest} — ${payload.fullName}`,
+    message: payload.message,
+    organisation: payload.organisation ?? '',
+    phone: payload.phone ?? '',
+    country: payload.country ?? '',
+    _gotcha: honeypot,
+  }
+
+  let response: Response
+  try {
+    response = await fetch(formspreeEndpoint, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    })
+  } catch {
+    throw new EnquirySubmitError(
+      'network',
+      'We could not reach the server. Please check your internet connection and try again.',
+    )
+  }
+
+  if (response.ok) return
+
+  let message = 'Your enquiry could not be sent. Please try again shortly.'
+  try {
+    const data = (await response.json()) as FormspreeErrorResponse
+    const details = data.errors
+      ?.map((item) => item.message)
+      .filter(Boolean)
+      .join(' ')
+    if (details) message = details
+    else if (data.error) message = data.error
+  } catch {
+    // Non-JSON error body — keep the generic message.
+  }
+  throw new EnquirySubmitError('server', message)
 }
 
 /**

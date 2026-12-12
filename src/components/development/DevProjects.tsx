@@ -23,6 +23,22 @@ export function DevProjects() {
               The sections below present confirmed projects and carefully framed
               initiatives. Jump to a project, or scroll the full showcase.
             </p>
+            <a
+              href="#waste-facility-briefing"
+              className="mt-6 flex flex-col gap-1 border border-heritage-gold/50 bg-soft-sage/60 px-4 py-4 transition-colors hover:border-heritage-gold sm:flex-row sm:items-center sm:justify-between"
+            >
+              <span>
+                <span className="block text-eyebrow text-heritage-gold uppercase">
+                  Read this briefing
+                </span>
+                <span className="font-heading mt-1 block text-lg text-foreground sm:text-xl">
+                  Onaa Waste to Resource Facility documentation (KIG 2026)
+                </span>
+              </span>
+              <span className="text-sm font-medium text-forest-green underline decoration-heritage-gold/40 underline-offset-4">
+                Open the briefing
+              </span>
+            </a>
             <nav
               aria-label="Development projects"
               className="mt-6 flex flex-wrap gap-x-5 gap-y-2"

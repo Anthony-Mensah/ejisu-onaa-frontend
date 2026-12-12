@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -6,8 +6,9 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import {
   emptyEnquiryForm,
+  EnquirySubmitError,
   interestAreas,
-  submitEnquiryPrototype,
+  submitEnquiry,
   toEnquiryPayload,
   validateEnquiryForm,
   type EnquiryFieldErrors,
@@ -33,8 +34,12 @@ export function ContactForm() {
   const [values, setValues] = useState<EnquiryFormValues>(emptyEnquiryForm)
   const [errors, setErrors] = useState<EnquiryFieldErrors>({})
   const [status, setStatus] = useState<
-    'idle' | 'submitting' | 'prototype-success' | 'error'
+    'idle' | 'submitting' | 'success' | 'error'
   >('idle')
+  const [submitError, setSubmitError] = useState('')
+  const [honeypot, setHoneypot] = useState('')
+  const inFlight = useRef(false)
+  const successRef = useRef<HTMLDivElement>(null)
 
   function updateField<K extends keyof EnquiryFormValues>(
     key: K,
@@ -52,6 +57,8 @@ export function ContactForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (inFlight.current) return
+
     const nextErrors = validateEnquiryForm(values)
     setErrors(nextErrors)
 
@@ -60,15 +67,24 @@ export function ContactForm() {
       return
     }
 
+    inFlight.current = true
     setStatus('submitting')
+    setSubmitError('')
     try {
-      const payload = toEnquiryPayload(values)
-      await submitEnquiryPrototype(payload)
-      setStatus('prototype-success')
+      await submitEnquiry(toEnquiryPayload(values), honeypot)
       setValues(emptyEnquiryForm)
       setErrors({})
-    } catch {
+      setStatus('success')
+      requestAnimationFrame(() => successRef.current?.focus())
+    } catch (err) {
+      setSubmitError(
+        err instanceof EnquirySubmitError
+          ? err.message
+          : 'Something went wrong while sending your enquiry. Please try again.',
+      )
       setStatus('error')
+    } finally {
+      inFlight.current = false
     }
   }
 
@@ -80,8 +96,8 @@ export function ContactForm() {
           Send an enquiry
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          This is a frontend demonstration. Validated messages are not emailed,
-          stored or transmitted until a secure backend is connected.
+          Tell us about your enquiry and the initiative&apos;s team will get
+          back to you by email.
         </p>
       </div>
 
@@ -91,6 +107,19 @@ export function ContactForm() {
         className="space-y-5"
         aria-busy={status === 'submitting'}
       >
+        <div className="hidden" aria-hidden>
+          <label htmlFor={`${formId}-gotcha`}>Leave this field empty</label>
+          <input
+            id={`${formId}-gotcha`}
+            name="_gotcha"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
+          />
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="sm:col-span-1">
             <Label htmlFor={`${formId}-fullName`}>
@@ -251,17 +280,17 @@ export function ContactForm() {
           />
         </div>
 
-        {status === 'prototype-success' ? (
+        {status === 'success' ? (
           <div
-            className="border border-heritage-gold/40 bg-soft-sage/50 px-4 py-4 text-sm leading-relaxed text-foreground"
+            ref={successRef}
+            tabIndex={-1}
+            className="border border-heritage-gold/40 bg-soft-sage/50 px-4 py-4 text-sm leading-relaxed text-foreground outline-none"
             role="status"
           >
-            <p className="font-medium">Form validated — demonstration only.</p>
+            <p className="font-medium">Thank you — your enquiry has been sent.</p>
             <p className="mt-2 text-muted-foreground">
-              Your enquiry was checked for completeness, then cleared. Nothing
-              was sent or stored. When a secure submission service is connected,
-              this step will transmit messages to the initiative&apos;s
-              authorised contacts.
+              We have received your message and will respond to the email
+              address you provided.
             </p>
           </div>
         ) : null}
@@ -271,8 +300,9 @@ export function ContactForm() {
             className="border border-destructive/30 bg-destructive/5 px-4 py-4 text-sm leading-relaxed text-destructive"
             role="alert"
           >
-            Something went wrong while processing the demonstration submit.
-            Please try again.
+            <p className="font-medium">Your enquiry was not sent.</p>
+            <p className="mt-1">{submitError}</p>
+            <p className="mt-1">Your details are still in the form.</p>
           </div>
         ) : null}
 
@@ -282,11 +312,10 @@ export function ContactForm() {
             size="lg"
             disabled={status === 'submitting'}
           >
-            {status === 'submitting' ? 'Checking enquiry…' : 'Submit enquiry'}
+            {status === 'submitting' ? 'Sending…' : 'Submit enquiry'}
           </Button>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Required fields are marked with *. No personal data is retained by
-            this prototype.
+            Required fields are marked with *.
           </p>
         </div>
       </form>

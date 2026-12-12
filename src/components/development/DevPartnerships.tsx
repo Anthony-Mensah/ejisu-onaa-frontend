@@ -4,7 +4,6 @@ import { Container } from '@/components/Container'
 import { Reveal } from '@/components/Reveal'
 import { SectionHeading } from '@/components/SectionHeading'
 import { Button } from '@/components/ui/button'
-import { media } from '@/data/media'
 
 const partners = [
   'Responsible private-sector organisations',
@@ -15,26 +14,11 @@ const partners = [
 ] as const
 
 export function DevPartnerships() {
-  const image = media.partnership.chinesePartner
-
   return (
     <section className="bg-background py-[var(--section-space)]">
       <Container width="wide">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="order-2 lg:order-1 lg:col-span-6">
-            <figure className="group">
-              <div className="aspect-[5/4] overflow-hidden bg-soft-sage">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-              </div>
-            </figure>
-          </Reveal>
-
-          <Reveal className="order-1 lg:order-2 lg:col-span-6" delay={0.06}>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
             <SectionHeading
               eyebrow="Partnerships"
               title="Better outcomes through meaningful partnerships."
@@ -47,7 +31,15 @@ export function DevPartnerships() {
               }
             />
 
-            <ul className="mt-8 space-y-3">
+            <div className="mt-9">
+              <Button variant="default" size="lg" asChild>
+                <Link to="/contact">Start a Conversation</Link>
+              </Button>
+            </div>
+          </Reveal>
+
+          <Reveal className="lg:col-span-7" delay={0.06}>
+            <ul className="space-y-3">
               {partners.map((item) => (
                 <li
                   key={item}
@@ -66,12 +58,6 @@ export function DevPartnerships() {
               No organisation is presented here as a current partner. Serious
               conversations begin with an enquiry through authorised channels.
             </p>
-
-            <div className="mt-9">
-              <Button variant="default" size="lg" asChild>
-                <Link to="/contact">Start a Conversation</Link>
-              </Button>
-            </div>
           </Reveal>
         </div>
       </Container>

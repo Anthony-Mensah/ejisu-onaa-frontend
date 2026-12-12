@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { Maximize2, X } from 'lucide-react'
+import { BookOpen, Maximize2, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -16,6 +16,10 @@ type DocxViewerProps = {
   src: string
   title: string
   className?: string
+  /** Larger callout treatment so the document is not easy to skim past. */
+  prominent?: boolean
+  eyebrow?: string
+  description?: string
 }
 
 const documentContentClass =
@@ -25,7 +29,14 @@ const documentContentClass =
  * Read-only in-browser DOCX viewer (mammoth → HTML) with a full-screen
  * reading view.
  */
-export function DocxViewer({ src, title, className }: DocxViewerProps) {
+export function DocxViewer({
+  src,
+  title,
+  className,
+  prominent = false,
+  eyebrow,
+  description,
+}: DocxViewerProps) {
   const labelId = useId()
   const [html, setHtml] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -68,29 +79,75 @@ export function DocxViewer({ src, title, className }: DocxViewerProps) {
     }
   }, [src])
 
+  const openReader = () => setExpanded(true)
+
   return (
     <div
-      className={cn('docx-viewer-shell', className)}
+      className={cn(
+        'docx-viewer-shell',
+        prominent &&
+          'overflow-hidden border border-heritage-gold/45 bg-background shadow-soft',
+        className,
+      )}
       role="region"
       aria-labelledby={labelId}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
-        <p id={labelId} className="font-heading text-lg text-foreground">
-          {title}
-        </p>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => setExpanded(true)}
-          disabled={!html}
-        >
-          <Maximize2 aria-hidden />
-          Expand
-        </Button>
-      </div>
+      {prominent ? (
+        <div className="flex flex-col gap-5 bg-forest-green px-5 py-6 text-warm-ivory sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-8">
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-2 text-eyebrow text-heritage-gold uppercase">
+              <BookOpen className="size-4" aria-hidden />
+              {eyebrow ?? 'Full briefing'}
+            </p>
+            <p
+              id={labelId}
+              className="font-heading mt-3 text-2xl leading-snug text-warm-ivory sm:text-3xl"
+            >
+              {title}
+            </p>
+            {description ? (
+              <p className="mt-3 text-sm leading-relaxed text-warm-ivory/75 sm:text-[0.9375rem]">
+                {description}
+              </p>
+            ) : null}
+          </div>
+          <Button
+            type="button"
+            variant="accent"
+            size="lg"
+            className="w-full shrink-0 sm:w-auto"
+            onClick={openReader}
+            disabled={!html}
+          >
+            Read the full briefing
+          </Button>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
+          <p id={labelId} className="font-heading text-lg text-foreground">
+            {title}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={openReader}
+            disabled={!html}
+          >
+            <Maximize2 aria-hidden />
+            Expand
+          </Button>
+        </div>
+      )}
 
-      <div className="docx-viewer mt-5 max-h-[min(70vh,42rem)] overflow-auto rounded-md border border-border/50 bg-warm-ivory px-4 py-5 sm:px-6 sm:py-6">
+      <div
+        className={cn(
+          'docx-viewer overflow-auto bg-warm-ivory',
+          prominent
+            ? 'max-h-[min(55vh,32rem)] px-4 py-5 sm:px-8 sm:py-7'
+            : 'mt-5 max-h-[min(70vh,42rem)] rounded-md border border-border/50 px-4 py-5 sm:px-6 sm:py-6',
+        )}
+      >
         {loading ? (
           <p className="text-sm text-muted-foreground">Loading document…</p>
         ) : null}
@@ -101,12 +158,33 @@ export function DocxViewer({ src, title, className }: DocxViewerProps) {
         ) : null}
         {html ? (
           <div
-            className={cn(documentContentClass, 'text-[0.9375rem] leading-relaxed')}
+            className={cn(
+              documentContentClass,
+              'text-[0.9375rem] leading-relaxed',
+            )}
             // First-party DOCX converted client-side with mammoth.
             dangerouslySetInnerHTML={{ __html: html }}
           />
         ) : null}
       </div>
+
+      {prominent ? (
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-border/60 bg-soft-sage/50 px-5 py-4 sm:flex-row sm:items-center sm:px-8">
+          <p className="text-sm text-muted-foreground">
+            Open the briefing in a full-screen view for easier reading.
+          </p>
+          <Button
+            type="button"
+            variant="default"
+            size="lg"
+            onClick={openReader}
+            disabled={!html}
+          >
+            <Maximize2 aria-hidden />
+            Open full-screen
+          </Button>
+        </div>
+      ) : null}
 
       <Dialog open={expanded} onOpenChange={setExpanded}>
         <DialogContent

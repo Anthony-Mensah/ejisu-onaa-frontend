@@ -267,6 +267,20 @@ export function DevProjectSection({
 
         {layout === 'document' ? (
           <div className="space-y-12">
+            {project.document ? (
+              <Reveal>
+                <div id="waste-facility-briefing" className="scroll-mt-28">
+                  <DocxViewer
+                    src={project.document.src}
+                    title={project.document.alt}
+                    prominent
+                    eyebrow="Read this briefing"
+                    description="The full Waste to Resource Facility briefing is published here. Open it in a larger view before reading the project summary below."
+                  />
+                </div>
+              </Reveal>
+            ) : null}
+
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
               <Reveal className="lg:col-span-6">
                 <ProjectHeader project={project} onDark={onDark} index={index} />
@@ -304,15 +318,6 @@ export function DevProjectSection({
                 ) : null}
               </Reveal>
             </div>
-
-            {project.document ? (
-              <Reveal delay={0.04}>
-                <DocxViewer
-                  src={project.document.src}
-                  title={project.document.alt}
-                />
-              </Reveal>
-            ) : null}
           </div>
         ) : null}
 

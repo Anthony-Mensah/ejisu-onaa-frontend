@@ -1,3 +1,4 @@
+import { MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { BrandLogo } from '@/components/BrandLogo'
@@ -9,7 +10,7 @@ import {
   navItems,
   opportunityLinks,
   site,
-  socialPlaceholders,
+  socialLinks,
 } from '@/data/site'
 
 const quickLinks = navItems.filter((item) => item.path !== '/')
@@ -81,29 +82,45 @@ export function SiteFooter() {
               </li>
               <li>
                 <span className="block text-xs tracking-wide text-warm-ivory/45 uppercase">
-                  Phone · placeholder
+                  Phone 
                 </span>
                 {contactPlaceholders.phone}
               </li>
               <li>
                 <span className="block text-xs tracking-wide text-warm-ivory/45 uppercase">
-                  Address · placeholder
+                  Address 
                 </span>
-                {contactPlaceholders.address}
+                <a
+                  href={contactPlaceholders.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-start gap-1.5 transition-colors hover:text-heritage-gold"
+                >
+                  <MapPin
+                    className="mt-0.5 size-4 shrink-0 text-heritage-gold"
+                    aria-hidden
+                  />
+                  <span>
+                    {contactPlaceholders.address}
+                    <span className="mt-0.5 block text-xs text-warm-ivory/55 underline decoration-heritage-gold/40 underline-offset-[0.25em] group-hover:text-heritage-gold">
+                      View on Google Maps
+                    </span>
+                  </span>
+                </a>
               </li>
             </ul>
 
             <h2 className="text-eyebrow mt-8 text-heritage-gold uppercase">
-              Social · placeholders
+              Follow us
             </h2>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-              {socialPlaceholders.map((item) => (
+              {socialLinks.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    aria-disabled="true"
-                    onClick={(event) => event.preventDefault()}
-                    className="text-sm text-warm-ivory/65 transition-colors hover:text-heritage-gold"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-warm-ivory/75 transition-colors hover:text-heritage-gold"
                   >
                     {item.label}
                   </a>

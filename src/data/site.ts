@@ -66,17 +66,19 @@ export const opportunityLinks = [
 
 /** Placeholder contact details — replace with verified information. */
 export const contactPlaceholders = {
-  email: 'anaastoolland@gmail.com',
-  phone: '+233 [phone to be confirmed]',
-  address: 'Ejisu Onaa, Ashanti Region, Ghana — [full address to be confirmed]',
+  email: 'onaastoolland@gmail.com',
+  phone: '+233 550 437 0440',
+  address: 'Ejisu Onaa, Ashanti Region, Ghana',
+  mapUrl:
+    'https://www.google.com/maps/place/Ghana+GOALS+PV+minigrid/@6.5773344,-1.3466145,17z/data=!4m6!3m5!1s0xfdbe5006821be9d:0x6f9f2b2db25c6003!8m2!3d6.5773344!4d-1.3466145!16s%2Fg%2F11m718tmfm',
 } as const
 
-/** Placeholder social channels — replace with official profiles when available. */
-export const socialPlaceholders = [
-  { label: 'LinkedIn', href: '#' },
-  { label: 'X (Twitter)', href: '#' },
-  { label: 'Facebook', href: '#' },
-  { label: 'Instagram', href: '#' },
+/** Official social channels. */
+export const socialLinks = [
+  // { label: 'LinkedIn', href: '' },
+  { label: 'X (Twitter)', href: 'https://x.com/EjisuOnaa' },
+  { label: 'Facebook', href: 'https://web.facebook.com/profile.php?id=61597119614457' },
+  { label: 'Instagram', href: 'https://www.instagram.com/ejisuonaastool/' },
 ] as const
 
 export type NavItem = (typeof navItems)[number]
