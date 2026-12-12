@@ -39,16 +39,25 @@ export function HomeHero() {
           </motion.p>
           <motion.h1
             variants={reduceMotion ? undefined : heroItem}
-            className="font-heading mt-5 text-[clamp(2.6rem,6.5vw,4.75rem)] leading-[1.05] tracking-[-0.03em] text-balance text-warm-ivory"
+            className="font-heading mt-5"
           >
-            Building a future rooted in heritage.
+            <span className="block text-[clamp(3.1rem,8vw,5.75rem)] leading-[0.95] tracking-[-0.04em] text-heritage-gold">
+              Akwaaba.
+            </span>
+            <span className="mt-3 block text-[clamp(1.55rem,3.6vw,2.45rem)] leading-[1.15] tracking-[-0.02em] text-warm-ivory/80">
+              This is{' '}
+              <span className="text-[1.18em] tracking-[-0.03em] text-heritage-gold">
+                Ejisu Onaa.
+              </span>
+            </span>
           </motion.h1>
           <motion.p
             variants={reduceMotion ? undefined : heroItem}
             className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-warm-ivory/80 md:text-lg"
           >
-            Ejisu Onaa is a community with a vision for meaningful development,
-            responsible investment and lasting partnerships.
+            Building a future rooted in heritage. Ejisu Onaa is a community
+            with a vision for meaningful development, responsible investment
+            and lasting partnerships.
           </motion.p>
           <motion.div
             variants={reduceMotion ? undefined : heroItem}
