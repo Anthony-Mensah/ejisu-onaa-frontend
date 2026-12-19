@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 
 import { Container } from '@/components/Container'
+import { NewsCitationCarousel } from '@/components/news/NewsCitationCarousel'
 import { Reveal } from '@/components/Reveal'
 import { TextLink } from '@/components/TextLink'
 import { Badge } from '@/components/ui/badge'
@@ -86,17 +87,24 @@ export function NewsArticlePage() {
         </header>
 
         <Reveal className="bg-background pb-10 md:pb-14">
-          <Container width="wide">
-            <figure>
-              <div className="aspect-[16/10] overflow-hidden bg-soft-sage md:aspect-[21/9]">
-                <img
-                  src={story.featuredImage.src}
-                  alt={story.featuredImage.alt}
-                  className="size-full object-cover"
-                  fetchPriority="high"
-                />
-              </div>
-            </figure>
+          <Container width={story.galleryStyle === 'carousel' ? 'narrow' : 'wide'}>
+            {story.galleryStyle === 'carousel' ? (
+              <NewsCitationCarousel
+                images={gallery}
+                label={`${story.title} citations`}
+              />
+            ) : (
+              <figure>
+                <div className="aspect-[16/10] overflow-hidden bg-soft-sage md:aspect-[21/9]">
+                  <img
+                    src={story.featuredImage.src}
+                    alt={story.featuredImage.alt}
+                    className="size-full object-cover"
+                    fetchPriority="high"
+                  />
+                </div>
+              </figure>
+            )}
           </Container>
         </Reveal>
 
@@ -129,7 +137,7 @@ export function NewsArticlePage() {
           </Container>
         </section>
 
-        {gallery.length > 1 ? (
+        {gallery.length > 1 && story.galleryStyle !== 'carousel' ? (
           <section className="bg-soft-sage/35 py-[var(--section-space)]">
             <Container width="wide">
               <Reveal>

@@ -293,9 +293,9 @@ export function DevProjectSection({
               </Reveal>
               <Reveal className="lg:col-span-6" delay={0.05}>
                 {project.video ? (
-                  <div className="overflow-hidden bg-charcoal/10 aspect-video">
+                  <div className="flex justify-center bg-charcoal">
                     <video
-                      className="size-full object-cover"
+                      className="h-auto max-h-[min(80vh,42rem)] w-auto max-w-full object-contain"
                       controls
                       playsInline
                       preload="metadata"

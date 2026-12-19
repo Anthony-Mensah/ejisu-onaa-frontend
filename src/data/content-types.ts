@@ -98,6 +98,10 @@ export type NewsArticle = {
   video?: MediaAsset
   featured?: boolean
   illustrative: boolean
+  /** How story photographs should be fitted in cards and the article. */
+  imageFit?: 'cover' | 'contain'
+  /** Presentation for the article image set. */
+  galleryStyle?: 'grid' | 'carousel'
 }
 
 export type GalleryMediaType = 'image' | 'video'

@@ -158,6 +158,28 @@ export const media = {
       'Partnership engagement with visiting partners',
     ),
   },
+  citation: {
+    mahama: image(
+      'citation/mahama.jpeg',
+      'Citation of honour presented to His Excellency John Dramani Mahama, President of the Republic of Ghana',
+    ),
+    agbodza: image(
+      'citation/governs.jpeg',
+      'Citation of honour presented to Hon. Governs Kwame Agbodza, Minister for Roads and Highways',
+    ),
+    agyapong: image(
+      'citation/william.jpeg',
+      'Citation of honour presented to Lieutenant General William Agyapong, Chief of the Defence Staff',
+    ),
+    twumasi: image(
+      'citation/alex.jpeg',
+      'Citation of honour presented to Lieutenant Colonel Alex Twumasi',
+    ),
+    anku: image(
+      'citation/edem.jpeg',
+      'Citation of honour presented to Lieutenant Colonel Edem Anku',
+    ),
+  },
   opportunities: {
     goldOre: image(
       'opportunities/gold-ore.jpg',

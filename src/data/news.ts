@@ -56,11 +56,10 @@ export const newsStories: NewsStory[] = [
         body: 'A precise launch date, names of dignitaries or attendees, project partners, financial commitments, unit counts, beneficiary figures, construction timelines and land or investment terms are not stated here. Stakeholders are invited to supply verified details for later updates.',
       },
     ] satisfies ContentSection[],
-    dateLabel: 'Date to be confirmed',
+    dateLabel: '',
     featuredImage: media.rammedEarth.houseOne,
     images: [media.rammedEarth.houseOne, media.rammedEarth.houseTwo],
     relatedProjectId: 'project-rammed-earth',
-    featured: true,
     illustrative: false,
   },
   {
@@ -84,13 +83,50 @@ export const newsStories: NewsStory[] = [
         body: 'No meeting notes or verified briefings were available when this page was prepared. The meeting date, attendee names and titles, agenda, agreements and any outcomes therefore remain unpublished. Once approved notes or statements are supplied, this article can be updated with confirmed detail.',
       },
     ] satisfies ContentSection[],
-    dateLabel: 'Date to be confirmed',
+    dateLabel: '',
     featuredImage: media.communityMeeting.meetingOne,
     images: [
       media.communityMeeting.meetingOne,
       media.communityMeeting.meetingTwo,
     ],
     illustrative: false,
+  },
+  {
+    id: 'story-citations-of-honour',
+    slug: 'citations-of-honour-accra-kumasi-expressway',
+    category: 'Events',
+    title:
+      'Ejisu Onaa Traditional Area Presents Citations of Honour',
+    summary:
+      'On 14 September 2026 at Kwaso, the Divisional Chief of the Ejisu-Onaa Traditional Area presented citations of honour connected with the Accra–Kumasi Expressway.',
+    content: [
+      {
+        body: 'The Divisional Chief of the Ejisu-Onaa Traditional Area, together with elders and citizens, presented citations of honour on Monday, 14 September 2026, at Kwaso, Ejisu, Ashanti Region. The citations recognise leadership and service connected with the Accra–Kumasi Expressway.',
+      },
+      {
+        heading: 'Those honoured',
+        body: 'The citations were presented to His Excellency John Dramani Mahama, President of the Republic of Ghana; Hon. Governs Kwame Agbodza, Minister for Roads and Highways; Lieutenant General William Agyapong, Chief of the Defence Staff; Lieutenant Colonel Alex Twumasi; and Lieutenant Colonel Edem Anku.',
+      },
+      {
+        heading: 'The citation documents',
+        body: 'Each citation records the honour in the name of the Divisional Chief of the Ejisu-Onaa Traditional Area. The documents are published here as presented. This update does not add statements, decisions or project claims beyond what those citations record.',
+      },
+    ] satisfies ContentSection[],
+    dateLabel: '14 September 2026',
+    publishedAt: '2026-09-14',
+    featuredImage: media.citation.mahama,
+    images: [
+      media.citation.mahama,
+      media.citation.agbodza,
+      media.citation.agyapong,
+      media.citation.twumasi,
+      media.citation.anku,
+    ],
+    relatedProjectId: 'project-express-road',
+    featured: true,
+    illustrative: false,
+    imageFit: 'contain',
+    galleryStyle: 'carousel',
   },
 ]
 

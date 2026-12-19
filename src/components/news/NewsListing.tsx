@@ -62,12 +62,13 @@ function StoryCard({
   featuredRow?: boolean
 }) {
   const href = storyPath(story.slug)
+  const citationCard = story.imageFit === 'contain'
 
   return (
     <article
       className={cn(
         'group h-full border-t border-border/80 pt-7',
-        featuredRow &&
+        (featuredRow || citationCard) &&
           'md:grid md:grid-cols-12 md:items-center md:gap-10 md:border-t-heritage-gold/50 md:pt-10',
       )}
     >
@@ -75,23 +76,30 @@ function StoryCard({
         to={href}
         className={cn(
           'relative block overflow-hidden bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heritage-gold',
-          featuredRow
-            ? 'aspect-[16/10] md:col-span-6 md:aspect-[5/4]'
-            : 'aspect-[16/10]',
+          citationCard
+            ? 'aspect-[3/4] bg-soft-sage md:order-2 md:col-span-4 md:col-start-9 md:aspect-[3/4] md:max-h-[22rem]'
+            : featuredRow
+              ? 'aspect-[16/10] md:col-span-6 md:aspect-[5/4]'
+              : 'aspect-[16/10]',
         )}
       >
         <img
           src={story.featuredImage.src}
           alt={story.featuredImage.alt}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className={
+            story.imageFit === 'contain'
+              ? 'size-full object-contain p-3'
+              : 'size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+          }
         />
       </Link>
 
       <div
         className={cn(
           'flex flex-col pt-5',
-          featuredRow && 'md:col-span-6 md:pt-0',
+          citationCard && 'md:order-1 md:col-span-7 md:col-start-1 md:pt-0',
+          featuredRow && !citationCard && 'md:col-span-6 md:pt-0',
         )}
       >
         <div className="flex flex-wrap items-center gap-2">

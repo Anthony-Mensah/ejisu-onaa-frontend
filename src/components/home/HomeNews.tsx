@@ -40,16 +40,24 @@ function StoryCard({
         to={href}
         className={cn(
           'relative block overflow-hidden bg-soft-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heritage-gold',
-          featured
-            ? 'aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[22rem]'
-            : 'aspect-[16/10]',
+          story.imageFit === 'contain'
+            ? featured
+              ? 'aspect-[3/4] lg:col-span-5 lg:aspect-[3/4]'
+              : 'aspect-[3/4]'
+            : featured
+              ? 'aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[22rem]'
+              : 'aspect-[16/10]',
         )}
       >
         <img
           src={story.featuredImage.src}
           alt={story.featuredImage.alt}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className={
+            story.imageFit === 'contain'
+              ? 'size-full object-contain p-3'
+              : 'size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+          }
         />
       </Link>
       <div
